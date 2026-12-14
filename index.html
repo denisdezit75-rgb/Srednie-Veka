@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Викторина «Кто хочет стать миллионером?» по истории средневековых Китая, Монголии, Кореи и Японии. Выполнил Дежит Д.М., ИСО-305">
+<title>Миллионер Востока</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+/* Layout: TV-studio stage — question in lacquer panel, hex answer plates, gold prize ladder at the side */
+:root{
+  --night:#0b0d26; --night2:#151a45; --ink:#f4ead6; --muted:#a9a6c4;
+  --gold:#e9bb5c; --gold2:#a87a2a; --red:#d9442f; --jade:#2fae7c; --sel:#f08a24;
+  --plate:#10143a;
+  --cn:#d9442f; --mn:#3b8ee0; --kr:#4fb3a0; --jp:#e05a7f;
+  --display:"Yeseva One","Georgia",serif;
+  --body:"Manrope",system-ui,sans-serif;
+  --han:"Noto Serif SC","Songti SC","SimSun",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);background:var(--night);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, #2a2f7a 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 110%, #3a1a3a 0%, transparent 70%);
+  background-attachment:fixed;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 28px;
+}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:44px;height:44px;border-radius:8px;background:var(--red);display:grid;place-items:center;
+  font-family:var(--han);font-size:24px;color:#fff3e0;box-shadow:inset 0 0 0 2px #ffb59f55;transform:rotate(-4deg)}
+.brand h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(20px,3vw,28px);letter-spacing:.01em;
+  background:linear-gradient(180deg,#fff1c9,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ghost{background:transparent;border:1px solid #ffffff2a;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* menu */
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:10px}
+.hero .logo{position:relative;width:min(340px,80vw);aspect-ratio:1;max-width:100%}
+.hero h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,46px);line-height:1.1;text-wrap:balance}
+.hero p{margin:0;max-width:58ch;color:var(--muted);line-height:1.6;text-wrap:balance}
+.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.regions{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.regions{grid-template-columns:1fr}}
+.region{
+  --c:var(--gold);position:relative;overflow:hidden;cursor:pointer;text-align:left;
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:18px;padding:20px 18px 18px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--night2)),var(--night) 75%);
+  display:flex;flex-direction:column;gap:8px;min-height:200px;transition:transform .25s,box-shadow .25s
+}
+.region:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px var(--c)}
+.region .glyph{position:absolute;right:-6px;bottom:-26px;font-family:var(--han);font-size:130px;line-height:1;color:var(--c);opacity:.18;pointer-events:none}
+.region .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:700}
+.region h3{margin:0;font-family:var(--display);font-weight:400;font-size:28px}
+.region p{margin:0;font-size:13px;color:var(--muted);line-height:1.5;max-width:26ch}
+.region .meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:600}
+.region .best{color:var(--gold)}
+.region .go{padding:6px 12px;border-radius:999px;background:var(--c);color:#0b0d26}
+.region.cn{--c:var(--cn)} .region.mn{--c:var(--mn)} .region.kr{--c:var(--kr)} .region.jp{--c:var(--jp)}
+.rules{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rules span{font-size:12.5px;color:var(--muted);border:1px solid #ffffff1c;border-radius:999px;padding:7px 14px}
+.rules b{color:var(--gold)}
+
+/* game */
+.game{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+@media(max-width:860px){.game{grid-template-columns:1fr}}
+.stage{display:flex;flex-direction:column;gap:18px;min-width:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+  padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--rc) 25%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--rc) 60%,transparent)}
+.chip i{font-style:normal;font-family:var(--han);font-size:15px;letter-spacing:0}
+.lifelines{display:flex;gap:10px}
+.life{width:62px;height:42px;border-radius:50%/50%;border:2px solid var(--gold);background:radial-gradient(ellipse at 50% 30%,#2b3283,#0d1033);
+  cursor:pointer;font-weight:800;font-size:13px;display:grid;place-items:center;transition:transform .15s}
+.life svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.life:hover:not(:disabled){transform:scale(1.07)}
+.life:disabled{opacity:.3;cursor:not-allowed;position:relative}
+.life:disabled::after{content:"";position:absolute;width:70%;height:2px;background:var(--red);transform:rotate(-30deg)}
+
+.screen{position:relative;border-radius:22px;padding:30px 22px 26px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#232a73 0%,#0f1238 70%);border:1px solid #ffffff14;overflow:hidden}
+.screen::before{content:attr(data-glyph);position:absolute;inset:auto 0 -60px;font-family:var(--han);font-size:220px;line-height:1;color:var(--rc);opacity:.07;pointer-events:none}
+.qnum{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+.qtext{position:relative;margin:0 auto;max-width:44ch;font-size:clamp(18px,2.4vw,24px);font-weight:600;line-height:1.4;text-wrap:balance}
+
+/* hex plates */
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+@media(max-width:560px){.answers{grid-template-columns:1fr}}
+.ans{position:relative;cursor:pointer;border:0;background:transparent;padding:0;min-height:58px;text-align:left}
+.ans .edge{position:absolute;inset:0;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);
+  background:linear-gradient(180deg,#f7d98e,var(--gold2))}
+.ans .face{position:absolute;inset:2px 2px;clip-path:polygon(17px 0,calc(100% - 17px) 0,100% 50%,calc(100% - 17px) 100%,17px 100%,0 50%);
+  background:linear-gradient(180deg,#1a2160,var(--plate));transition:background .2s}
+.ans .lbl{position:relative;display:flex;align-items:center;gap:10px;padding:12px 30px;min-height:58px;font-size:15.5px;font-weight:600;line-height:1.3}
+.ans .lbl b{color:var(--gold);font-weight:800;flex:none}
+.ans:hover:not(:disabled) .face{background:linear-gradient(180deg,#2a3290,#161c55)}
+.ans.sel .face{background:linear-gradient(180deg,#ffb35a,#d06a10)} .ans.sel .lbl b{color:#2a1200}
+.ans.ok .face{background:linear-gradient(180deg,#4fdc9f,#16865a);animation:blink .35s 3}
+.ans.ok .lbl b,.ans.sel .lbl b{color:#0b0d26}
+.ans.bad .face{background:linear-gradient(180deg,#ff7a63,#a8261a)} .ans.bad .lbl b{color:#fff}
+.ans.gone{visibility:hidden}
+.ans:disabled{cursor:default}
+@keyframes blink{50%{filter:brightness(1.5)}}
+
+.help{border-radius:16px;padding:16px 18px;background:#ffffff0a;border:1px solid #ffffff18;display:flex;flex-direction:column;gap:10px}
+.help h4{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.help p{margin:0;line-height:1.55}
+.poll{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;height:140px;padding-top:6px}
+.poll div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.poll span.col{width:100%;max-width:46px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--gold),var(--gold2));transition:height .8s cubic-bezier(.2,.8,.2,1)}
+
+.fact{border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;
+  background:color-mix(in srgb,var(--jade) 14%,transparent);border:1px solid color-mix(in srgb,var(--jade) 50%,transparent)}
+.fact.wrong{background:color-mix(in srgb,var(--red) 14%,transparent);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.fact .txt{flex:1 1 260px;min-width:0}
+.fact h4{margin:0 0 4px;font-size:15px}
+.fact p{margin:0;line-height:1.55;color:#e6dfcf}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;background:linear-gradient(180deg,#ffe3a0,var(--gold));color:#2a1a00;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid #ffffff40}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* ladder */
+.ladder{border-radius:18px;padding:14px 12px;background:linear-gradient(180deg,#141a4f,#0c0f30);border:1px solid #ffffff14;display:flex;flex-direction:column-reverse;gap:2px}
+.ladder li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;
+  font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold)}
+.ladder li em{font-style:normal;color:var(--muted);font-weight:600;width:2ch}
+.ladder li.safe{color:#fff}
+.ladder li.done{color:#7f7aa8} .ladder li.done em{color:#5c5880}
+.ladder li.cur{background:linear-gradient(90deg,#ffb35a,#e07a12);color:#2a1200} .ladder li.cur em{color:#2a1200}
+.ladder .take{margin-bottom:8px}
+@media(max-width:860px){.ladder{display:grid;grid-template-columns:1fr 1fr;flex-direction:initial}.ladder li{order:calc(15 - var(--i))}.ladder .take{grid-column:1/-1;order:99;margin:8px 0 0}}
+
+/* end */
+.end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 10px}
+.end .big{font-family:var(--display);font-size:clamp(40px,8vw,76px);line-height:1;
+  background:linear-gradient(180deg,#fff1c9,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.end h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,4vw,36px)}
+.end p{margin:0;color:var(--muted);max-width:52ch;line-height:1.6}
+.rank{display:flex;flex-direction:column;gap:4px;padding:14px 30px;border-radius:16px;border:2px solid var(--gold);background:#e9bb5c14}
+.rank small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.rank b{font-family:var(--display);font-weight:400;font-size:clamp(22px,4vw,32px);color:var(--gold)}
+.review{width:100%;max-width:760px;text-align:left;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.review div{display:flex;gap:10px;font-size:13.5px;padding:8px 12px;border-radius:10px;background:#ffffff08;line-height:1.4}
+.review div b{flex:none;width:22px}
+.review .y b{color:var(--jade)} .review .n b{color:var(--red)}
+
+footer{margin-top:8px;display:flex;justify-content:center}
+.credit{display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px;border:1px solid #e9bb5c40;background:#e9bb5c0d;font-size:13.5px;flex-wrap:wrap;justify-content:center}
+.credit .stamp{font-family:var(--han);background:var(--red);color:#fff3e0;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-size:16px}
+.credit b{color:var(--gold)}
+
+.spin{animation:spin 40s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="seal">史</div>
+      <div><h1>Кто хочет стать миллионером?</h1><small>Средневековая Восточная Азия</small></div>
+    </div>
+    <button class="ghost" id="homeBtn" hidden>← К разделам</button>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <div class="credit"><span class="stamp">作</span><span>Выполнил: <b>Дежит Д.М.</b>, студент группы <b>ИСО-305</b></span></div>
+  </footer>
+</div>
+
+<script>
+const PRIZES=[500,1000,2000,3000,5000,10000,15000,25000,50000,100000,200000,400000,800000,1500000,3000000];
+const SAFE=[4,9]; // индексы несгораемых сумм
+const fmt=n=>n.toLocaleString('ru-RU')+' '+plural(n,'балл','балла','баллов');
+function plural(n,one,few,many){const d=n%10,h=n%100;return d===1&&h!==11?one:d>=2&&d<=4&&(h<12||h>14)?few:many}
+// титул по числу правильных ответов: берётся первый подходящий порог
+const TITLES=[
+  {min:15,name:'Великий историк'},
+  {min:11,name:'Магистр истории'},
+  {min:6,name:'Знаток Востока'},
+  {min:1,name:'Начинающий историк'},
+  {min:0,name:'Ученик летописца'}
+];
+const titleFor=n=>TITLES.find(t=>n>=t.min).name;
+
+// a[0] — правильный ответ (варианты перемешиваются при показе)
+const REGIONS={
+cn:{name:'Китай',glyph:'中',tag:'Суй · Тан · Сун · Мин',desc:'Империи Сына Неба, экзамены, шёлк и великие изобретения.',q:[
+{q:'Какой напиток стал по-настоящему массовым в Китае при династии Тан?',a:['Чай','Кофе','Какао','Кумыс'],f:'При Тан чай пили во всех слоях общества, а Лу Юй в VIII веке написал «Канон чая», первый трактат о нём.'},
+{q:'Как назывался торговый путь, связывавший Китай со Средиземноморьем?',a:['Великий шёлковый путь','Янтарный путь','Путь из варяг в греки','Королевская дорога'],f:'Главным товаром на этом пути был шёлк, секрет производства которого Китай долго держал в тайне.'},
+{q:'Какой титул носил китайский император?',a:['Сын Неба','Великий хан','Сёгун','Халиф'],f:'Считалось, что император правит по «Мандату Неба». Если правитель был плох, Небо могло лишить его мандата.'},
+{q:'Какое из этих изобретений НЕ было сделано в средневековом Китае?',a:['Паровой двигатель','Порох','Компас','Книгопечатание'],f:'Бумага, порох, компас и книгопечатание — «четыре великих изобретения» Китая. Паровой двигатель появился в Европе в XVIII веке.'},
+{q:'Какая династия в 589 году вновь объединила Китай после долгой раздробленности?',a:['Суй','Хань','Цин','Чжоу'],f:'Династия Суй правила недолго (581–618), но построила Великий канал, соединивший север и юг страны.'},
+{q:'Какой город был столицей империи Тан и одним из крупнейших городов мира?',a:['Чанъань','Шанхай','Нанкин','Гуанчжоу'],f:'В Чанъане (совр. Сиань) жило около миллиона человек, в том числе купцы из Персии, Аравии и Средней Азии.'},
+{q:'Как называлась система отбора чиновников через государственные экзамены?',a:['Кэцзюй','Даодэцзин','Баоцзя','Цзюньтянь'],f:'Экзамены кэцзюй проверяли знание конфуцианских классиков. Система просуществовала до 1905 года.'},
+{q:'Кто стал единственной в истории Китая женщиной, правившей под титулом императора?',a:['У Цзэтянь','Цыси','Ян Гуйфэй','Чан Э'],f:'У Цзэтянь в 690 году провозгласила собственную династию Чжоу и правила 15 лет.'},
+{q:'Какое восстание в 755 году нанесло тяжёлый удар империи Тан?',a:['Мятеж Ань Лушаня','Восстание Красных повязок','Восстание тайпинов','Восстание ихэтуаней'],f:'Мятеж Ань Лушаня длился 8 лет и унёс миллионы жизней. После него империя Тан так и не вернула прежнюю силу.'},
+{q:'Кто в XI веке изобрёл печать подвижными литерами из обожжённой глины?',a:['Би Шэн','Цай Лунь','Шэнь Ко','Чжан Хэн'],f:'Об изобретении Би Шэна мы знаем из записок учёного Шэнь Ко. Это было примерно за 400 лет до Гутенберга.'},
+{q:'Какая китайская династия пришла к власти после изгнания монголов в 1368 году?',a:['Мин','Тан','Сун','Цин'],f:'Название «Мин» означает «светлая». Династия правила почти три века, до 1644 года.'},
+{q:'Кто основал династию Мин?',a:['Чжу Юаньчжан','Ли Шиминь','Чжао Куанъинь','Ян Цзянь'],f:'Чжу Юаньчжан родился в бедной крестьянской семье, был монахом и вождём повстанцев, а стал императором Хунъу.'},
+{q:'Какой адмирал в 1405–1433 годах водил огромные флоты до берегов Африки?',a:['Чжэн Хэ','Ци Цзигуан','Юэ Фэй','Ши Лан'],f:'Чжэн Хэ совершил семь плаваний. Его крупнейшие корабли, по описаниям, были в несколько раз больше каравелл Колумба.'},
+{q:'В каком году чжурчжэни захватили Кайфэн, что положило конец Северной Сун?',a:['1127','960','1279','1206'],f:'После падения Кайфэна двор бежал на юг. Новая столица Южной Сун — Ханчжоу.'},
+{q:'Какой император Мин перенёс столицу в Пекин и начал строить Запретный город?',a:['Юнлэ','Хунъу','Ваньли','Чжэндэ'],f:'Император Юнлэ (Чжу Ди) окончательно перенёс столицу в Пекин в 1421 году. Он же отправил в плавания флот Чжэн Хэ.'}
+]},
+mn:{name:'Монголия',glyph:'汗',tag:'XII–XIV века',desc:'Степные ханы, курултаи и крупнейшая сухопутная империя в истории.',q:[
+{q:'Как звали основателя Монгольской империи?',a:['Чингисхан','Тамерлан','Аттила','Бату'],f:'Чингисхан объединил монгольские племена и создал империю, которая после его смерти стала крупнейшей сухопутной державой в истории.'},
+{q:'Как называется традиционное разборное жилище монголов?',a:['Юрта','Вигвам','Иглу','Сакля'],f:'Юрту (по-монгольски «гэр») можно разобрать и погрузить на животных за час-два — это удобно при кочевой жизни.'},
+{q:'Что было главной силой монгольского войска?',a:['Конные лучники','Боевые слоны','Тяжёлая пехота','Боевые колесницы'],f:'У каждого воина было несколько лошадей, поэтому монгольская армия могла проходить огромные расстояния очень быстро.'},
+{q:'Какое имя Чингисхан получил при рождении?',a:['Тэмуджин','Угэдэй','Джучи','Есугей'],f:'Тэмуджин был сыном вождя Есугея. После гибели отца его семья долгое время жила в бедности.'},
+{q:'В каком году Тэмуджин был провозглашён Чингисханом?',a:['1206','1162','1240','1368'],f:'Это произошло на курултае у истоков реки Онон. 1206 год считается годом основания Монгольской империи.'},
+{q:'Как назывался свод законов и установлений Чингисхана?',a:['Великая Яса','Русская Правда','Кодекс Юстиниана','Тайхо рицурё'],f:'Яса регулировала военную службу, наказания и порядок в империи. Полный текст до нас не дошёл.'},
+{q:'Как называлась столица Монгольской империи, построенная при Угэдэе?',a:['Каракорум','Сарай-Бату','Самарканд','Ханбалык'],f:'Каракорум был заложен в 1220 году и отстроен при Угэдэе в 1235 году. Сюда приезжали послы из Европы и Азии.'},
+{q:'Какой внук Чингисхана завоевал Китай и основал династию Юань?',a:['Хубилай','Хулагу','Мункэ','Гуюк'],f:'Хубилай провозгласил династию Юань в 1271 году, а к 1279 году завоевал Южную Сун. При его дворе бывал Марко Поло.'},
+{q:'Как называлось собрание монгольской знати, на котором избирали хана?',a:['Курултай','Вече','Тинг','Диван'],f:'На курултаях решали не только вопрос о новом хане, но и о больших военных походах.'},
+{q:'Где в 1223 году монголы разбили объединённое войско русских князей и половцев?',a:['На реке Калке','На Чудском озере','На Куликовом поле','На реке Сить'],f:'Битва на Калке была первым столкновением Руси с монголами — за 14 лет до похода Батыя.'},
+{q:'Как называлась монгольская почтовая служба со станциями для смены лошадей?',a:['Ям','Улус','Тумен','Пайцза'],f:'От этого слова произошли русские «ямщик» и «ямская служба». Гонцы предъявляли пайцзу — металлическую пластину с правом пользоваться станциями.'},
+{q:'Какой хан возглавил Западный поход 1236–1242 годов и основал Золотую Орду?',a:['Бату (Батый)','Берке','Узбек','Тохтамыш'],f:'Бату был внуком Чингисхана, сыном Джучи. Столицей его улуса стал город Сарай на Волге.'},
+{q:'Какой хан в 1258 году взял Багдад, положив конец Аббасидскому халифату?',a:['Хулагу','Хубилай','Чагатай','Тулуй'],f:'Хулагу основал государство Хулагуидов (Ильханов) в Иране, которое существовало до середины XIV века.'},
+{q:'В какой битве 1260 года мамлюки Египта впервые остановили наступление монголов?',a:['Айн-Джалут','Легница','Мохи','Анкара'],f:'Битва при Айн-Джалуте в Палестине остановила продвижение монголов в Египет и Северную Африку.'},
+{q:'Как называется древнейший монгольский памятник истории и литературы XIII века?',a:['«Сокровенное сказание монголов»','«Джангар»','«Сборник летописей»','«Повесть временных лет»'],f:'«Сокровенное сказание» рассказывает о предках и жизни Чингисхана. Его автор неизвестен.'}
+]},
+kr:{name:'Корея',glyph:'한',tag:'Силла · Корё · Чосон',desc:'Корабли-черепахи, металлический шрифт и рождение хангыля.',q:[
+{q:'Как называется корейский алфавит?',a:['Хангыль','Хирагана','Кириллица','Пиньинь'],f:'Хангыль состоит всего из 24 основных букв. Корейцы празднуют день его создания 9 октября.'},
+{q:'Какое корейское государство в VII веке объединило большую часть полуострова?',a:['Силла','Пэкче','Бохай','Кая'],f:'Силла в союзе с китайской Тан победила Пэкче (660) и Когурё (668), а затем вытеснила самих танских союзников.'},
+{q:'Название какого государства дало Корее её название в европейских языках?',a:['Корё','Чосон','Силла','Пэкче'],f:'Государство Корё (918–1392) торговало с арабскими купцами, через них его название дошло до Европы.'},
+{q:'При каком правителе был создан корейский алфавит?',a:['Седжон Великий','Тхэджо','Ёнсангун','Кванджон'],f:'Король Седжон обнародовал алфавит в 1446 году, чтобы простые люди могли легко научиться читать и писать.'},
+{q:'Как назывались бронированные корабли адмирала Ли Сунсина?',a:['Кобуксон (корабли-черепахи)','Драккары','Джонки','Каракки'],f:'Палубу кобуксонов закрывали крыши с шипами, а на носу была голова дракона, из которой могли стрелять.'},
+{q:'Какая династия правила Кореей с 1392 года вплоть до XX века?',a:['Чосон','Корё','Силла','Когурё'],f:'Династия Чосон правила более 500 лет, до 1910 года, — одна из самых долгих в мире.'},
+{q:'Кто основал династию Чосон?',a:['Ли Сонге','Ван Гон','Ким Юсин','Ли Сунсин'],f:'Генерал Ли Сонге сверг династию Корё и стал королём Тхэджо. Столицу он перенёс в Ханян (совр. Сеул).'},
+{q:'Что такое «Трипитака Кореана»?',a:['Буддийский канон на 80 000 деревянных досках','Свод законов Корё','Карта Корейского полуострова','Летопись трёх государств'],f:'Доски вырезали в XIII веке, во время монгольских вторжений. Их до сих пор хранят в монастыре Хэинса.'},
+{q:'Какой город был столицей государства Корё?',a:['Кэгён (Кэсон)','Пхеньян','Кёнджу','Пусан'],f:'Кэгён (совр. Кэсон) был столицей почти пять веков. Кёнджу был столицей Силлы.'},
+{q:'Какой вид керамики прославил корейских мастеров эпохи Корё?',a:['Селадон','Фаянс','Майолика','Терракота'],f:'Корёский селадон славился нежным серо-зелёным цветом и инкрустацией — техникой сангам.'},
+{q:'Как называется древнейшая сохранившаяся книга, напечатанная металлическим шрифтом (1377)?',a:['«Чикчи»','«Самгук саги»','«Хунмин чоным»','«Тонъый погам»'],f:'«Чикчи» — буддийский текст, напечатанный на 78 лет раньше Библии Гутенберга. Сейчас он хранится в Национальной библиотеке Франции.'},
+{q:'Какое из трёх государств периода Самгук было самым северным?',a:['Когурё','Пэкче','Силла','Кая'],f:'Когурё занимало север полуострова и часть Маньчжурии и успешно отражало нападения суйского Китая.'},
+{q:'Кто основал государство Корё в 918 году?',a:['Ван Гон','Ли Сонге','Кунъе','Кёнвон'],f:'Ван Гон к 936 году вновь объединил полуостров, положив конец периоду Поздних трёх государств.'},
+{q:'Как в Корее называют войну с Японией 1592–1598 годов?',a:['Имджинская война','Война Онин','Война Гэмпэй','Война годов Бунъэй'],f:'Война названа по циклическому году «имджин» (1592). Японию в ней вёл Тоётоми Хидэёси.'},
+{q:'В какой битве 1597 года Ли Сунсин с 13 кораблями разгромил гораздо больший японский флот?',a:['Битва при Мённяне','Битва при Норяне','Битва при Хансандо','Битва при Окпхо'],f:'При Мённяне Ли Сунсин использовал сильные течения в узком проливе. Против него было более сотни японских кораблей.'}
+]},
+jp:{name:'Япония',glyph:'和',tag:'Хэйан · Камакура · Сэнгоку',desc:'Самураи, сёгуны, придворная поэзия и объединение страны.',q:[
+{q:'Как назывались японские воины-аристократы?',a:['Самураи','Ниндзя','Рыцари','Мамлюки'],f:'Слово «самурай» происходит от глагола «сабурау» — «служить». Изначально это были вооружённые слуги знати.'},
+{q:'Как назывался военный правитель Японии, фактически стоявший над императором?',a:['Сёгун','Микадо','Даймё','Ронин'],f:'Полный титул — сэйи тайсёгун, «великий полководец, покоряющий варваров».'},
+{q:'Как называется кодекс чести самурая?',a:['Бусидо','Синто','Икебана','Кайдзен'],f:'Бусидо — «путь воина»: верность господину, мужество, честь. Письменно его оформили уже в эпоху Эдо.'},
+{q:'Какая исконная японская религия почитает духов-ками?',a:['Синто','Даосизм','Ислам','Зороастризм'],f:'Синтоизм уживался с пришедшим из Кореи и Китая буддизмом — во многих храмах их почитали вместе.'},
+{q:'Какой город был столицей Японии в эпоху Хэйан?',a:['Хэйан-кё (Киото)','Эдо (Токио)','Осака','Нагасаки'],f:'Хэйан-кё («столица мира и спокойствия») основан в 794 году и оставался резиденцией императора до 1869 года.'},
+{q:'Кто написал «Повесть о Гэндзи», один из первых романов в мире?',a:['Мурасаки Сикибу','Сэй Сёнагон','Мацуо Басё','Кукай'],f:'Мурасаки Сикибу была придворной дамой. Роман написан в начале XI века. Сэй Сёнагон — автор «Записок у изголовья».'},
+{q:'Как назывался первый сёгунат в истории Японии?',a:['Камакура','Токугава','Асикага','Мэйдзи'],f:'Сёгунат Камакура (1185/1192–1333) получил название по городу, где находилась ставка сёгуна.'},
+{q:'Кто основал сёгунат Камакура?',a:['Минамото-но Ёритомо','Ода Нобунага','Токугава Иэясу','Тайра-но Киёмори'],f:'Ёритомо получил титул сёгуна в 1192 году, после победы рода Минамото над родом Тайра.'},
+{q:'Как японцы назвали тайфуны, уничтожившие флоты монголов в 1274 и 1281 годах?',a:['Камикадзе («божественный ветер»)','Цунами','Сакура','Бансай'],f:'Хубилай дважды отправлял войска на Японию, и оба раза бури помогли японцам. Это укрепило веру в защиту богов.'},
+{q:'Как называется война 1180–1185 годов между родами Тайра и Минамото?',a:['Война Гэмпэй','Война Онин','Война Босин','Имджинская война'],f:'Название складывается из китайских чтений имён родов: «Гэн» (Минамото) и «Хэй» (Тайра). Решающей была морская битва при Дан-но-ура.'},
+{q:'Как называется эпоха «воюющих провинций» в Японии XV–XVI веков?',a:['Сэнгоку','Хэйан','Нара','Асука'],f:'Эпоха Сэнгоку началась после войны Онин (1467–1477). Князья-даймё воевали между собой почти сто лет.'},
+{q:'Кто из трёх великих объединителей Японии первым начал объединение страны?',a:['Ода Нобунага','Тоётоми Хидэёси','Токугава Иэясу','Такэда Сингэн'],f:'Японская поговорка: «Нобунага замесил тесто, Хидэёси испёк лепёшку, а Иэясу её съел».'},
+{q:'Под каким названием известен период правления сёгунов Асикага?',a:['Муромати','Камакура','Эдо','Адзути-Момояма'],f:'Период назван по кварталу Муромати в Киото, где стоял дворец сёгунов. В это время расцвели чайная церемония и театр Но.'},
+{q:'Какая битва 1600 года открыла Токугава Иэясу путь к власти над всей Японией?',a:['Битва при Сэкигахаре','Битва при Нагасино','Битва при Окэхадзаме','Осада Осаки'],f:'При Сэкигахаре сошлись около 160 тысяч воинов. В 1603 году Иэясу стал сёгуном.'},
+{q:'В каком году первые европейцы (португальцы) высадились в Японии на острове Танэгасима?',a:['1543','1492','1600','1274'],f:'Португальцы привезли аркебузы. Японцы быстро наладили их производство и называли такие ружья «танэгасима».'}
+]}
+};
+
+const ICONS={
+  phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  crowd:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.4A5 5 0 0 1 21 19"/></svg>'
+};
+const L='ABCD';
+const app=document.getElementById('app');
+const homeBtn=document.getElementById('homeBtn');
+let S=null; // состояние игры
+
+function loadBest(){try{return JSON.parse(localStorage.getItem('mv-best-points')||'{}')}catch(e){return{}}}
+function saveBest(key,val){try{const b=loadBest();if(!b[key]||val>b[key]){b[key]=val;localStorage.setItem('mv-best-points',JSON.stringify(b))}}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function menu(){
+  S=null;homeBtn.hidden=true;
+  const best=loadBest();
+  app.innerHTML=`
+  <section class="hero">
+    <svg class="logo" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset=".55" stop-color="#e9bb5c"/><stop offset="1" stop-color="#a87a2a"/></linearGradient>
+      <radialGradient id="r" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#2b3283"/><stop offset="1" stop-color="#0b0d26"/></radialGradient></defs>
+      <g class="spin">${Array.from({length:24},(_,i)=>`<rect x="98" y="4" width="4" height="22" rx="2" fill="#e9bb5c" opacity="${i%2?.35:.8}" transform="rotate(${i*15} 100 100)"/>`).join('')}</g>
+      <circle cx="100" cy="100" r="70" fill="url(#r)" stroke="url(#g)" stroke-width="4"/>
+      <circle cx="100" cy="100" r="60" fill="none" stroke="#e9bb5c" stroke-opacity=".3"/>
+      <text x="100" y="94" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="46" fill="url(#g)">百万</text>
+      <text x="100" y="124" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="11" letter-spacing="3" fill="#f4ead6">МИЛЛИОНЕР</text>
+      <text x="100" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="600" font-size="8" letter-spacing="2" fill="#a9a6c4">ВОСТОКА</text>
+    </svg>
+    <h2>Выберите страну и пройдите 15 вопросов</h2>
+    <p>Средние века Китая, Монголии, Кореи и Японии. Вопросы и варианты ответов перемешиваются в каждой игре. После каждого ответа — короткая историческая справка.</p>
+  </section>
+  <section class="regions">
+    ${Object.entries(REGIONS).map(([k,r])=>`
+      <button class="region ${k}" data-k="${k}">
+        <span class="glyph">${r.glyph}</span>
+        <span class="tag">${r.tag}</span>
+        <h3>${r.name}</h3>
+        <p>${r.desc}</p>
+        <span class="meta"><span class="best">${best[k]?'Рекорд: '+fmt(best[k]):'15 вопросов'}</span><span class="go">Играть</span></span>
+      </button>`).join('')}
+  </section>
+  <div class="rules">
+    <span>Три подсказки: <b>50:50</b>, <b>звонок другу</b>, <b>помощь зала</b></span>
+    <span>Несгораемые баллы: <b>${fmt(PRIZES[4])}</b> и <b>${fmt(PRIZES[9])}</b></span>
+    <span>Можно <b>забрать баллы</b> в любой момент</span>
+  </div>
+  <div class="rules">
+    <span><b>1–5</b> верных: начинающий историк</span>
+    <span><b>6–10</b>: знаток Востока</span>
+    <span><b>11–14</b>: магистр истории</span>
+    <span><b>15</b>: великий историк</span>
+  </div>`;
+  app.querySelectorAll('.region').forEach(b=>b.onclick=()=>start(b.dataset.k));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function start(k){
+  S={k,i:0,qs:shuffle(REGIONS[k].q),life:{f:true,p:true,a:true},log:[],locked:false,removed:[],help:''};
+  homeBtn.hidden=false;
+  nextQ();
+}
+function nextQ(){
+  const item=S.qs[S.i];
+  S.opts=shuffle(item.a.map((t,j)=>({t,ok:j===0})));
+  S.removed=[];S.help='';S.locked=false;S.answered=null;
+  render();
+}
+function guaranteed(i){let g=0;SAFE.forEach(s=>{if(i>s)g=PRIZES[s]});return g}
+
+function render(){
+  const r=REGIONS[S.k],item=S.qs[S.i];
+  document.documentElement.style.setProperty('--rc',`var(--${S.k})`);
+  const ans=S.answered;
+  app.innerHTML=`
+  <section class="game">
+    <div class="stage">
+      <div class="bar">
+        <span class="chip"><i>${r.glyph}</i>${r.name}</span>
+        <div class="lifelines">
+          <button class="life" id="l5" ${!S.life.f||S.locked?'disabled':''} title="50:50 — убрать два неверных ответа" aria-label="50 на 50">50:50</button>
+          <button class="life" id="lp" ${!S.life.p||S.locked?'disabled':''} title="Звонок другу" aria-label="Звонок другу">${ICONS.phone}</button>
+          <button class="life" id="la" ${!S.life.a||S.locked?'disabled':''} title="Помощь зала" aria-label="Помощь зала">${ICONS.crowd}</button>
+        </div>
+      </div>
+      <div class="screen" data-glyph="${r.glyph}">
+        <div class="qnum">Вопрос ${S.i+1} из 15 · ${fmt(PRIZES[S.i])}</div>
+        <p class="qtext">${esc(item.q)}</p>
+      </div>
+      <div class="answers">
+        ${S.opts.map((o,j)=>`<button class="ans ${S.removed.includes(j)?'gone':''}" data-j="${j}" ${S.locked?'disabled':''}><span class="edge"></span><span class="face"></span><span class="lbl"><b>${L[j]}:</b>${esc(o.t)}</span></button>`).join('')}
+      </div>
+      ${S.help?`<div class="help">${S.help}</div>`:''}
+      <div id="after"></div>
+    </div>
+    <aside>
+      <ol class="ladder">
+        ${PRIZES.map((p,i)=>`<li style="--i:${i}" class="${SAFE.includes(i)?'safe':''} ${i<S.i?'done':''} ${i===S.i?'cur':''}"><em>${i+1}</em>${fmt(p)}</li>`).join('')}
+        <button class="btn alt take" id="take" ${S.locked?'disabled':''}>Забрать ${fmt(S.i?PRIZES[S.i-1]:0)}</button>
+      </ol>
+    </aside>
+  </section>`;
+  app.querySelectorAll('.ans').forEach(b=>b.onclick=()=>choose(+b.dataset.j));
+  document.getElementById('l5').onclick=fifty;
+  document.getElementById('lp').onclick=phone;
+  document.getElementById('la').onclick=audience;
+  document.getElementById('take').onclick=()=>finish('take');
+}
+
+function correctIdx(){return S.opts.findIndex(o=>o.ok)}
+function fifty(){
+  S.life.f=false;const c=correctIdx();
+  const wrong=shuffle([0,1,2,3].filter(j=>j!==c&&!S.removed.includes(j)));
+  S.removed=wrong.slice(0,2);render();
+}
+function phone(){
+  S.life.p=false;const c=correctIdx();
+  const alive=[0,1,2,3].filter(j=>!S.removed.includes(j));
+  const sure=Math.random()<(S.i<5?.95:S.i<10?.8:.6);
+  const pick=sure?c:shuffle(alive.filter(j=>j!==c))[0];
+  const names=['Историк Анна Сергеевна','Однокурсник Баир','Дедушка-востоковед','Подруга с исторического'];
+  const phr=sure&&S.i<10?'Я почти уверен(а), это':sure?'Помню, что читал(а) об этом. Думаю, это':'Точно не знаю, но я бы выбрал(а)';
+  S.help=`<h4>Звонок другу</h4><p><b>${names[Math.random()*4|0]}:</b> «${phr} вариант ${L[pick]} — ${esc(S.opts[pick].t)}».</p>`;
+  render();
+}
+function audience(){
+  S.life.a=false;const c=correctIdx();
+  const alive=[0,1,2,3].filter(j=>!S.removed.includes(j));
+  const base=S.i<5?70:S.i<10?52:38;
+  let v=[0,0,0,0];v[c]=base+Math.random()*20|0;
+  let rest=100-v[c];const others=alive.filter(j=>j!==c);
+  others.forEach((j,n)=>{const x=n===others.length-1?rest:Math.random()*rest|0;v[j]=x;rest-=x});
+  S.help=`<h4>Помощь зала</h4><div class="poll">${v.map((p,j)=>`<div>${p}%<span class="col" style="height:0" data-h="${p}"></span>${L[j]}</div>`).join('')}</div>`;
+  render();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll('.col').forEach(e=>e.style.height=Math.max(2,e.dataset.h*1.1)+'px')));
+}
+
+function choose(j){
+  if(S.locked)return;S.locked=true;
+  const btns=[...app.querySelectorAll('.ans')];
+  btns.forEach(b=>b.disabled=true);
+  app.querySelectorAll('.life,#take').forEach(b=>b.disabled=true);
+  btns[j].classList.add('sel');
+  setTimeout(()=>{
+    const c=correctIdx(),ok=j===c,item=S.qs[S.i];
+    btns[j].classList.remove('sel');
+    btns[c].classList.add('ok');
+    if(!ok)btns[j].classList.add('bad');
+    S.log.push({q:item.q,ok,right:item.a[0]});
+    const after=document.getElementById('after');
+    const last=S.i===14;
+    after.innerHTML=`<div class="fact ${ok?'':'wrong'}"><div class="txt"><h4>${ok?(last?'Верно! Вы прошли все вопросы!':'Верно!'):'Неверно. Правильный ответ: '+esc(item.a[0])}</h4><p>${esc(item.f)}</p></div>
+      <button class="btn" id="cont">${ok?(last?'Получить титул':'Следующий вопрос →'):'Итоги игры'}</button></div>`;
+    const cont=document.getElementById('cont');cont.focus({preventScroll:true});
+    after.scrollIntoView({behavior:'smooth',block:'nearest'});
+    cont.onclick=()=>{
+      if(!ok)return finish('lose');
+      if(last)return finish('win');
+      S.i++;nextQ();window.scrollTo({top:0,behavior:'smooth'});
+    };
+  },1300);
+}
+
+function finish(type){
+  const r=REGIONS[S.k];
+  let prize,title,text;
+  if(type==='win'){prize=PRIZES[14];title='Вы — миллионер Востока!';text=`Все 15 вопросов раздела «${r.name}» пройдены без ошибок.`}
+  else if(type==='take'){prize=S.i?PRIZES[S.i-1]:0;title='Вы забрали баллы';text=`Мудрое решение. Конфуций сказал бы, что знать меру — тоже знание.`}
+  else{prize=guaranteed(S.i);title='Игра окончена';text=prize?'Несгораемые баллы остаются с вами.':'В этот раз без баллов, но справки после ответов уже прибавили знаний.'}
+  saveBest(S.k,prize);
+  const right=S.log.filter(x=>x.ok).length;
+  app.innerHTML=`
+  <section class="end">
+    <span class="chip" style="--rc:var(--${S.k})"><i>${r.glyph}</i>${r.name}</span>
+    <h2>${title}</h2>
+    <div class="big">${fmt(prize)}</div>
+    <div class="rank"><small>Ваш титул</small><b>${titleFor(right)}</b></div>
+    <p>${text} Правильных ответов: ${right} из ${S.log.length}.</p>
+    <div class="row">
+      <button class="btn" id="again">Сыграть ещё раз</button>
+      <button class="btn alt" id="other">Другая страна</button>
+    </div>
+    <div class="review">${S.log.map((x,i)=>`<div class="${x.ok?'y':'n'}"><b>${x.ok?'✓':'✗'}</b><span>${i+1}. ${esc(x.q)} — <i>${esc(x.right)}</i></span></div>`).join('')}</div>
+  </section>`;
+  document.getElementById('again').onclick=()=>start(S.k);
+  document.getElementById('other').onclick=menu;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+homeBtn.onclick=menu;
+menu();
+</script>
+</body>
+</html>
